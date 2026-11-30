@@ -9,18 +9,54 @@
   }
 
   body {
-    background-color: #f5f3ec;
-    color: #18332c;
+    background-color: #7B00E8;
+    color: #FFFDF5;
   }
 
   ::selection {
-    background-color: #f6c453;
-    color: #18332c;
+    background-color: #CEFF1A;
+    color: #3E007A;
   }
 }
 
 .font-display {
   font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-bauen {
+  font-family: 'Titan One', 'Rubik', sans-serif;
+}
+
+.font-bauen-logo {
+  font-family: 'Rubik', sans-serif;
+}
+
+/* Bauen electric purple sunburst rays radiating from center-top */
+.bg-bauen-sunburst {
+  background-color: #7B00E8;
+  background-image: repeating-conic-gradient(
+    from 0deg at 50% 42%,
+    #7B00E8 0deg 10deg,
+    #6B00CE 10deg 20deg
+  );
+}
+
+/* Chunky 3D extruded text shadows matching Bauen Dribbble spec */
+.text-shadow-bauen {
+  text-shadow:
+    0 2px 0 #3E007A,
+    0 4px 0 #3E007A,
+    0 6px 0 #3E007A,
+    0 8px 0 #3E007A,
+    0 10px 0 #3E007A,
+    0 14px 24px rgba(32, 0, 74, 0.45);
+}
+
+.text-shadow-bauen-sm {
+  text-shadow:
+    0 2px 0 #3E007A,
+    0 4px 0 #3E007A,
+    0 6px 12px rgba(32, 0, 74, 0.35);
 }
 
 /* Background dot patterns matching Figma */
@@ -53,16 +89,16 @@ html.dark .bg-dot-pattern-dark {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f7f4ec;
+  background: #4A008F;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8dedb;
+  background: #CEFF1A;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #173c34;
+  background: #FFD600;
 }
 
 /* Pulse animation utility */
