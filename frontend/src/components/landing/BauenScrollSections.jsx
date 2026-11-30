@@ -161,7 +161,7 @@ export default function BauenScrollSections() {
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end"
           >
@@ -195,7 +195,7 @@ export default function BauenScrollSections() {
                   style={parallaxStyle}
                   initial={{ opacity: 0, y: 36 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{
                     duration: 0.5,
                     delay: index * 0.1,
@@ -325,7 +325,7 @@ export default function BauenScrollSections() {
       <section ref={ctaRef} className="bg-[#7B00E8] px-5 sm:px-8 pb-24 pt-10">
         <motion.div
           style={{ scale: ctaScale, y: ctaY }}
-          className="relative mx-auto max-w-5xl rounded-[2.5rem] border-[4px] border-[#3E007A] bg-[#CEFF1A] px-6 py-14 sm:py-18 text-center text-[#3E007A] shadow-[0_14px_0_#3E007A]"
+          className="relative mx-auto max-w-5xl rounded-[2.5rem] border-[4px] border-[#3E007A] bg-[#CEFF1A] px-6 py-14 sm:py-20 text-center text-[#3E007A] shadow-[0_14px_0_#3E007A]"
         >
           {/* Floating playful micro-accents */}
           <motion.span

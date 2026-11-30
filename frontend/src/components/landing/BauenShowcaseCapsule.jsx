@@ -52,9 +52,9 @@ export default function BauenShowcaseCapsule({ scrollYProgress }) {
     <motion.div
       id="arena"
       style={{ scale: capsuleScale }}
-      initial={{ opacity: 0, y: 28, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ y: 18, scale: 0.985 }}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className="relative z-10 mx-auto w-full max-w-[980px]"
     >
       <div

@@ -51,9 +51,9 @@ export default function BauenHero() {
         {/* Oversized 3D Chunky Headline overlapping top rim of capsule */}
         <motion.div
           style={{ y: headlineY }}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-20 mx-auto max-w-4xl text-center -mb-5 sm:-mb-8 md:-mb-11 select-none"
         >
           <div className="relative inline-block">
