@@ -43,11 +43,7 @@ export default function BauenNavbar() {
     { label: 'Arena', href: '#arena', active: true },
     { label: 'How it works', href: '#how-it-works', active: false },
     { label: 'Leaderboard', href: '/leaderboard', active: false },
-    {
-      label: isAdmin ? 'Console' : 'Admin',
-      href: isAdmin ? '/admin/dashboard' : '/admin/login',
-      active: false,
-    },
+    ...(!isAdmin ? [{ label: 'Admin', href: '/admin/login', active: false }] : []),
   ];
 
   return (
@@ -110,6 +106,7 @@ export default function BauenNavbar() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
           aria-label="Toggle navigation menu"
           className="grid h-9 w-9 place-items-center rounded-full border-2 border-[#3E007A] bg-[#5A00B8] text-[#FFFDF5] shadow-[0_3px_0_#3E007A]"
         >

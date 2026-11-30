@@ -94,9 +94,14 @@ export default function BauenShowcaseCapsule({ scrollYProgress }) {
             </defs>
             <rect width="1200" height="560" fill="url(#bauenSkyGrad)" />
             <circle cx="380" cy="190" r="240" fill="url(#bauenSunGlow)" />
-            {/* Faceted clouds */}
-            <polygon points="150,120 220,90 290,115 245,140 165,138" fill="#FFF7E2" opacity="0.65" />
-            <polygon points="780,95 860,72 930,102 880,124 805,118" fill="#FFF7E2" opacity="0.55" />
+            {/* Faceted clouds & distant floating sky island */}
+            <polygon points="150,120 220,90 290,115 245,140 165,138" fill="#FFF7E2" opacity="0.72" />
+            <polygon points="780,95 860,72 930,102 880,124 805,118" fill="#FFF7E2" opacity="0.6" />
+            <g opacity="0.88">
+              <polygon points="610,128 656,128 642,150 624,152" fill="#7D4A6D" />
+              <polygon points="602,128 633,115 664,128" fill="#E39D69" />
+              <polygon points="618,118 633,86 648,118" fill="#D95333" />
+            </g>
           </motion.svg>
 
           {/* Layer 2: Distant Faceted Mountains */}
@@ -191,6 +196,12 @@ export default function BauenShowcaseCapsule({ scrollYProgress }) {
               {/* Legs */}
               <rect x="14" y="62" width="5" height="14" fill="#2B1418" />
               <rect x="25" y="62" width="5" height="14" fill="#2B1418" />
+              {/* Tiny floating CloudQuest buddy */}
+              <g transform="translate(-44, 6)">
+                <path d="M8 26H32C37 26 40 23 40 18C40 14 37 11 33 10C31 5 26 2 21 2C16 2 12 5 10 9C6 9 3 13 3 18C3 23 5 26 8 26Z" fill="#FFFDF5" stroke="#3E007A" strokeWidth="2" />
+                <circle cx="17" cy="15" r="1.4" fill="#3E007A" />
+                <circle cx="25" cy="15" r="1.4" fill="#3E007A" />
+              </g>
             </g>
           </motion.svg>
 
@@ -236,7 +247,7 @@ export default function BauenShowcaseCapsule({ scrollYProgress }) {
           {!isPlaying ? (
             <motion.div
               key="play-trigger"
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.25 }}
@@ -251,7 +262,7 @@ export default function BauenShowcaseCapsule({ scrollYProgress }) {
                 className="group relative grid h-20 w-20 sm:h-24 sm:w-24 place-items-center rounded-full border-[3.5px] border-[#3E007A] bg-[#CEFF1A] text-[#7B00E8] shadow-[0_7px_0_#3E007A,0_18px_36px_rgba(30,0,70,0.45)] transition-colors hover:bg-[#DCFF54] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FFFDF5]"
               >
                 {/* Soft pulsing lime halo */}
-                <span className="pointer-events-none absolute -inset-3 rounded-full border-2 border-[#CEFF1A]/55 animate-ping" />
+                <span className="pointer-events-none absolute -inset-3 rounded-full border-2 border-[#CEFF1A]/55 motion-safe:animate-ping" />
                 <svg
                   viewBox="0 0 24 24"
                   className="ml-1 h-8 w-8 sm:h-10 sm:w-10 fill-current transition-transform group-hover:scale-110"
@@ -273,7 +284,7 @@ export default function BauenShowcaseCapsule({ scrollYProgress }) {
               {/* Demo Top Bar */}
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#3E007A] bg-[#CEFF1A] px-3.5 py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#3E007A]">
-                  <span className="h-2 w-2 rounded-full bg-[#7B00E8] animate-pulse" />
+                  <span className="h-2 w-2 rounded-full bg-[#7B00E8] motion-safe:animate-pulse" />
                   {DEMO_QUESTION.category}
                 </span>
 

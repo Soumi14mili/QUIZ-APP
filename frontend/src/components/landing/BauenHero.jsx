@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import BauenNavbar from './BauenNavbar';
 import BauenShowcaseCapsule from './BauenShowcaseCapsule';
+import { LowPolyCloudIsland, LowPolyGemSpark } from './BauenIllustrations';
 
 /**
  * Full-bleed Bauen purple sunburst hero featuring the integrated navbar,
@@ -45,6 +46,35 @@ export default function BauenHero() {
 
       {/* Integrated single-row Bauen Header */}
       <BauenNavbar />
+
+      {/* Flanking floating low-poly illustrations framing the sunburst hero */}
+      <motion.div
+        aria-hidden="true"
+        style={{ y: wrenchY }}
+        className="pointer-events-none absolute left-4 xl:left-12 top-[34%] hidden lg:block z-10"
+      >
+        <motion.div
+          animate={{ y: [0, -10, 0], rotate: [-3, 2, -3] }}
+          transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <LowPolyCloudIsland className="w-28 h-24 drop-shadow-[0_10px_18px_rgba(24,0,58,0.35)]" />
+        </motion.div>
+      </motion.div>
+
+      <motion.div
+        aria-hidden="true"
+        style={{ y: cursorY }}
+        className="pointer-events-none absolute right-6 xl:right-14 top-[42%] hidden lg:block z-10"
+      >
+        <motion.div
+          animate={{ y: [0, 9, 0], rotate: [6, -6, 6] }}
+          transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
+          className="flex flex-col items-center gap-3"
+        >
+          <LowPolyGemSpark className="w-14 h-14 drop-shadow-[0_8px_0_#3E007A]" color="#CEFF1A" />
+          <LowPolyGemSpark className="w-8 h-8 ml-10 drop-shadow-[0_5px_0_#3E007A]" color="#FFD600" />
+        </motion.div>
+      </motion.div>
 
       {/* Main Hero Stage */}
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 pt-6 sm:pt-10">

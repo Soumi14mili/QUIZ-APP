@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#f5f3ec] text-[#18332c] dark:bg-[#0c0a23] dark:text-[#f0eeff] font-sans antialiased min-h-screen flex flex-col transition-colors duration-300">
+      <body className="bg-[#7B00E8] text-[#FFFDF5] font-sans antialiased min-h-screen flex flex-col">
         <ThemeProvider>
           <AuthProvider>
             <Navbar />
@@ -30,24 +30,24 @@ export default function RootLayout({ children }) {
             toastOptions={{
               duration: 3500,
               style: {
-                background: '#ffffff',
-                color: '#173c34',
+                background: '#FFFDF5',
+                color: '#3E007A',
                 fontSize: '14px',
-                fontWeight: '600',
-                borderRadius: '16px',
-                border: '2px solid #173c34',
-                boxShadow: '4px 4px 0 #173c34',
+                fontWeight: '700',
+                borderRadius: '18px',
+                border: '3px solid #3E007A',
+                boxShadow: '4px 4px 0 #3E007A',
               },
               success: {
                 iconTheme: {
-                  primary: '#173c34',
-                  secondary: '#f7b955',
+                  primary: '#3E007A',
+                  secondary: '#CEFF1A',
                 },
               },
               error: {
                 iconTheme: {
-                  primary: '#e65f45',
-                  secondary: '#ffffff',
+                  primary: '#FF5A36',
+                  secondary: '#FFFDF5',
                 },
               },
             }}

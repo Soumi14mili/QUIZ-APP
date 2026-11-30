@@ -13,7 +13,7 @@ module.exports = {
         display: ['Fraunces', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
         bauen: ['Titan One', 'Rubik', 'sans-serif'],
-        bauenLogo: ['Rubik', 'sans-serif'],
+        'bauen-logo': ['Rubik', 'sans-serif'],
       },
       colors: {
         bauen: {

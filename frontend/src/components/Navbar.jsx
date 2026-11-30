@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '../context/AuthContext';
 import { FiLogOut, FiMenu, FiX } from 'react-icons/fi';
-import ThemeToggle from './ThemeToggle';
 import toast from 'react-hot-toast';
 
 const Navbar = () => {
@@ -14,13 +13,18 @@ const Navbar = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Hide global Navbar on the landing page (uses integrated Bauen header) and full-screen quiz play page
-  if (pathname === '/' || pathname?.startsWith('/quiz/')) {
+  // Hide global Navbar on the landing page (uses integrated Bauen header), auth split pages, and full-screen quiz play page
+  if (
+    pathname === '/' ||
+    pathname === '/login' ||
+    pathname === '/register' ||
+    pathname?.startsWith('/quiz/')
+  ) {
     return null;
   }
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     toast.success('Successfully logged out');
     if (isAdmin) {
       router.push('/admin/login');
@@ -32,105 +36,125 @@ const Navbar = () => {
   const isActive = (path) => pathname === path;
 
   return (
-    <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 transition-colors duration-300">
-      {/* Brand Logo */}
-      <Link href="/" className="flex items-center gap-2.5 font-bold tracking-tight transition hover:opacity-95">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#18332c] dark:bg-[#5ce1e6] text-white dark:text-[#1a1644] shadow-[2px_2px_0_#0d2923] dark:shadow-[2px_2px_0_#7c6cff] transition-all">
-          <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z" />
-          </svg>
-        </span>
-        <span className="text-xl font-bold font-sans text-[#18332c] dark:text-[#f0eeff]">
-          Cloud<span className="text-[#e6674e] dark:text-[#ff6fb5]">Quest</span>
-        </span>
-      </Link>
-
-      {/* Desktop Navigation */}
-      <nav className="hidden items-center gap-8 text-sm font-semibold md:flex text-[#576b63] dark:text-[#aca8d8]">
-        <Link className="transition hover:text-[#18332c] dark:hover:text-[#f0eeff]" href="/#how-it-works">
-          How it works
+    <header className="relative z-40 w-full border-b-[3px] border-[#3E007A] bg-[#7B00E8]">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8 py-4">
+        {/* Brand Logo */}
+        <Link
+          href="/"
+          className="font-bauen-logo inline-flex items-center text-xl sm:text-2xl font-black tracking-tighter uppercase text-shadow-bauen-sm transition-transform hover:scale-105"
+        >
+          <span className="text-[#CEFF1A]">CLOUD</span>
+          <span className="text-[#FFFDF5]">QUEST</span>
         </Link>
-        <Link className="transition hover:text-[#18332c] dark:hover:text-[#f0eeff]" href="/#leaderboard">
-          Leaderboard
-        </Link>
-        {isAuthenticated && !isAdmin && (
-          <Link
-            className={`transition hover:text-[#e6674e] dark:hover:text-[#ff6fb5] ${isActive('/dashboard') ? 'text-[#e6674e] dark:text-[#ff6fb5]' : ''}`}
-            href="/dashboard"
-          >
-            Dashboard
-          </Link>
-        )}
-        {isAuthenticated && isAdmin && (
-          <Link
-            className={`transition hover:text-[#e6674e] dark:hover:text-[#ff6fb5] ${isActive('/admin/dashboard') ? 'text-[#e6674e] dark:text-[#ff6fb5]' : ''}`}
-            href="/admin/dashboard"
-          >
-            Instructor Portal
-          </Link>
-        )}
-        {!isAdmin && (
-          <Link className="transition hover:text-[#18332c] dark:hover:text-[#f0eeff]" href="/admin/login">
-            For admins
-          </Link>
-        )}
-      </nav>
 
-      {/* Action / Auth Buttons + Theme Toggle */}
-      <div className="hidden md:flex items-center gap-3">
-        <ThemeToggle />
-        {isAuthenticated ? (
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2.5 rounded-full border-2 border-[#18332c] dark:border-[#7c6cff] bg-white dark:bg-[#1a1644] px-3.5 py-1.5 shadow-[2px_2px_0_#18332c] dark:shadow-[2px_2px_0_#7c6cff]">
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-[#f6c453] dark:bg-[#5ce1e6] text-xs font-black text-[#18332c]">
-                {user?.full_name ? user.full_name.charAt(0).toUpperCase() : 'U'}
-              </span>
-              <span className="text-xs font-bold text-[#18332c] dark:text-[#f0eeff]">{user?.full_name}</span>
-              <span className="rounded-full bg-[#e8f5ef] dark:bg-[#29246b] px-2 py-0.5 text-[10px] font-extrabold uppercase text-[#236653] dark:text-[#b9b0ff]">
-                {user?.role}
-              </span>
-            </div>
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-1.5 rounded-full border-2 border-[#18332c] dark:border-[#7c6cff] bg-white dark:bg-[#1a1644] px-4 py-2 text-xs font-bold text-[#576b63] dark:text-[#aca8d8] transition hover:bg-[#fff0ed] hover:text-[#e6674e] dark:hover:text-[#ff6fb5]"
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-8 text-sm font-bold md:flex text-[#FFFDF5]/90">
+          <Link className="transition hover:text-[#CEFF1A]" href="/#how-it-works">
+            How it works
+          </Link>
+          <Link
+            className={`transition hover:text-[#CEFF1A] ${
+              pathname?.startsWith('/leaderboard') ? 'text-[#CEFF1A]' : ''
+            }`}
+            href="/leaderboard"
+          >
+            Leaderboard
+          </Link>
+          {isAuthenticated && !isAdmin && (
+            <Link
+              className={`transition hover:text-[#CEFF1A] ${
+                isActive('/dashboard') ? 'text-[#CEFF1A]' : ''
+              }`}
+              href="/dashboard"
             >
-              <FiLogOut className="h-3.5 w-3.5" />
-              <span>Logout</span>
-            </button>
-          </div>
-        ) : (
-          <div className="flex items-center gap-3">
+              Dashboard
+            </Link>
+          )}
+          {isAuthenticated && isAdmin && (
+            <Link
+              className={`transition hover:text-[#CEFF1A] ${
+                isActive('/admin/dashboard') ? 'text-[#CEFF1A]' : ''
+              }`}
+              href="/admin/dashboard"
+            >
+              Instructor Portal
+            </Link>
+          )}
+          {!isAdmin && (
+            <Link
+              className={`transition hover:text-[#CEFF1A] ${
+                pathname?.startsWith('/admin') ? 'text-[#CEFF1A]' : ''
+              }`}
+              href="/admin/login"
+            >
+              Admin
+            </Link>
+          )}
+        </nav>
+
+        {/* Action / Auth Buttons */}
+        <div className="hidden md:flex items-center gap-3">
+          {isAuthenticated ? (
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2 rounded-full border-2 border-[#3E007A] bg-[#5A00B8] px-3.5 py-1.5 shadow-[0_3px_0_#3E007A]">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#CEFF1A] text-xs font-black text-[#3E007A]">
+                  {user?.full_name ? user.full_name.charAt(0).toUpperCase() : 'U'}
+                </span>
+                <span className="text-xs font-bold text-[#FFFDF5]">
+                  {user?.full_name}
+                </span>
+                <span className="rounded-full bg-[#3E007A] px-2 py-0.5 text-[10px] font-black uppercase text-[#CEFF1A]">
+                  {user?.role}
+                </span>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-1.5 rounded-full border-2 border-[#3E007A] bg-[#CEFF1A] px-4 py-2 text-xs font-black text-[#3E007A] shadow-[0_3px_0_#3E007A] transition hover:-translate-y-0.5 hover:bg-[#DCFF54] active:translate-y-0.5"
+              >
+                <FiLogOut className="h-3.5 w-3.5" />
+                <span>Logout</span>
+              </button>
+            </div>
+          ) : (
             <Link
               href="/login"
-              className="rounded-full bg-[#18332c] dark:bg-[#2f2891] px-6 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#244b41] dark:hover:bg-[#4338c0] shadow-[0_4px_0_#0d2923] dark:shadow-[0_4px_0_#1a1060]"
+              className="rounded-full border-2 border-[#3E007A] bg-[#CEFF1A] px-6 py-2 text-sm font-black text-[#3E007A] shadow-[0_4px_0_#3E007A] transition hover:-translate-y-0.5 hover:bg-[#DCFF54]"
             >
               Student login
             </Link>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
 
-      {/* Mobile Hamburger Button */}
-      <div className="md:hidden flex items-center">
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="rounded-xl border border-[#d9ded8] bg-white p-2 text-[#173c34] hover:bg-[#f7f4ec] transition"
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
-        </button>
+        {/* Mobile Hamburger Button */}
+        <div className="md:hidden flex items-center">
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
+            className="rounded-full border-2 border-[#3E007A] bg-[#5A00B8] p-2 text-[#FFFDF5] shadow-[0_3px_0_#3E007A] transition"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="absolute top-20 left-4 right-4 z-50 rounded-2xl border-2 border-[#173c34] bg-white p-5 shadow-[6px_6px_0_#173c34] md:hidden">
-          <div className="flex flex-col gap-3 font-bold text-sm text-[#173c34]">
+        <div className="absolute top-full left-4 right-4 mt-2 z-50 rounded-3xl border-[3px] border-[#3E007A] bg-[#5A00B8] p-5 shadow-[0_10px_0_#3E007A] md:hidden">
+          <div className="flex flex-col gap-3 font-bold text-sm text-[#FFFDF5]">
             <Link
               href="/#how-it-works"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2 hover:text-[#e65f45]"
+              className="py-1.5 hover:text-[#CEFF1A]"
             >
               How it works
+            </Link>
+            <Link
+              href="/leaderboard"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-1.5 hover:text-[#CEFF1A]"
+            >
+              Leaderboard
             </Link>
             {isAuthenticated ? (
               <>
@@ -138,29 +162,31 @@ const Navbar = () => {
                   <Link
                     href="/admin/dashboard"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-2 hover:text-[#e65f45]"
+                    className="py-1.5 text-[#CEFF1A]"
                   >
-                    Admin Dashboard
+                    Instructor Portal
                   </Link>
                 ) : (
                   <Link
                     href="/dashboard"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-2 hover:text-[#e65f45]"
+                    className="py-1.5 text-[#CEFF1A]"
                   >
                     Dashboard
                   </Link>
                 )}
-                <div className="pt-3 border-t border-[#d9ded8] flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#687671]">{user?.full_name} ({user?.role})</span>
+                <div className="pt-3 border-t border-white/15 flex items-center justify-between">
+                  <span className="text-xs font-medium text-[#FFFDF5]/80">
+                    {user?.full_name} ({user?.role})
+                  </span>
                   <button
                     onClick={() => {
                       setMobileMenuOpen(false);
                       handleLogout();
                     }}
-                    className="flex items-center gap-1.5 text-xs font-bold text-[#e65f45]"
+                    className="flex items-center gap-1.5 rounded-full bg-[#CEFF1A] px-3.5 py-1.5 text-xs font-black text-[#3E007A]"
                   >
-                    <FiLogOut className="h-4 w-4" />
+                    <FiLogOut className="h-3.5 w-3.5" />
                     Logout
                   </button>
                 </div>
@@ -170,14 +196,14 @@ const Navbar = () => {
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl bg-[#173c34] py-3 text-center text-sm font-extrabold text-white"
+                  className="rounded-full border-2 border-[#3E007A] bg-[#CEFF1A] py-2.5 text-center text-sm font-black text-[#3E007A]"
                 >
                   Student login
                 </Link>
                 <Link
                   href="/admin/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl border border-[#d9ded8] py-2.5 text-center text-sm font-bold text-[#173c34]"
+                  className="rounded-full border-2 border-[#3E007A] bg-[#3E007A] py-2.5 text-center text-sm font-bold text-[#FFFDF5]"
                 >
                   Admin portal
                 </Link>

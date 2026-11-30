@@ -13,8 +13,6 @@ import {
   FiArrowRight,
   FiSend,
   FiAlertCircle,
-  FiX,
-  FiHelpCircle,
   FiZap,
   FiClock,
 } from 'react-icons/fi';
@@ -25,16 +23,12 @@ function QuizPlayContent() {
   const sessionId = params?.sessionId;
   const router = useRouter();
 
-  // Attempt & Session State
   const [session, setSession] = useState(null);
   const [attempt, setAttempt] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  // Active question index
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Answers map: { [questionId]: 'A' | 'B' | 'C' | 'D' }
   const [answers, setAnswers] = useState(() => {
     if (typeof window === 'undefined') return {};
     try {
@@ -49,14 +43,12 @@ function QuizPlayContent() {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const hasAutoSubmittedRef = useRef(false);
 
-  // Cache answers to sessionStorage
   useEffect(() => {
     if (typeof window !== 'undefined' && sessionId) {
       sessionStorage.setItem(`quiz_answers_${sessionId}`, JSON.stringify(answers));
     }
   }, [answers, sessionId]);
 
-  // Load quiz attempt, session, and questions
   useEffect(() => {
     if (!sessionId) return;
 
@@ -76,7 +68,6 @@ function QuizPlayContent() {
       }
     }
 
-    // Recover or fetch live session details
     const recoverSession = async () => {
       try {
         setLoading(true);
@@ -109,7 +100,6 @@ function QuizPlayContent() {
     recoverSession();
   }, [sessionId, router]);
 
-  // Warn user on accidental browser reload/navigation
   useEffect(() => {
     const handleBeforeUnload = (e) => {
       if (!isSubmitting) {
@@ -153,15 +143,17 @@ function QuizPlayContent() {
 
       const attemptId = attempt.id || attempt._id;
       const res = await submitQuizAttempt(attemptId, formattedAnswers);
+      const resultPayload = res?.data || res;
 
       if (typeof window !== 'undefined') {
         sessionStorage.removeItem(`quiz_answers_${sessionId}`);
         sessionStorage.removeItem(`quiz_data_${sessionId}`);
-        // Cache the result for the Results page
-        sessionStorage.setItem(
-          `quiz_result_${attemptId}`,
-          JSON.stringify({ ...res.data, session_id: sessionId })
-        );
+        if (resultPayload && resultPayload.score !== undefined) {
+          sessionStorage.setItem(
+            `quiz_result_${attemptId}`,
+            JSON.stringify({ ...resultPayload, session_id: sessionId })
+          );
+        }
       }
 
       toast.success('Quiz submitted successfully!');
@@ -212,15 +204,15 @@ function QuizPlayContent() {
 
   if (!questions || questions.length === 0) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center p-6 text-center">
-        <FiAlertCircle className="w-12 h-12 text-[#e65f45] mb-3" />
-        <h2 className="font-display text-2xl font-bold text-[#173c34]">No questions available</h2>
-        <p className="text-sm text-[#173c34]/70 mt-1 mb-6">
+      <div className="min-h-screen bg-[#7B00E8] flex flex-col items-center justify-center p-6 text-center text-[#FFFDF5]">
+        <FiAlertCircle className="w-12 h-12 text-[#FFD600] mb-3" />
+        <h2 className="font-bauen-logo text-2xl font-black">No questions available</h2>
+        <p className="text-sm text-[#FFFDF5]/80 mt-1 mb-6">
           This quiz session does not have any questions yet.
         </p>
         <button
           onClick={() => router.push('/dashboard')}
-          className="px-6 py-2.5 rounded-full font-bold text-sm text-white bg-[#e65f45] border-2 border-[#173c34] shadow-[0_4px_0_#a83a29]"
+          className="px-6 py-2.5 rounded-full font-black text-sm text-[#3E007A] bg-[#CEFF1A] border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A]"
         >
           Return to Dashboard
         </button>
@@ -241,33 +233,33 @@ function QuizPlayContent() {
   const startedAt = attempt?.started_at || attempt?.created_at || new Date().toISOString();
 
   return (
-    <div className="min-h-screen bg-[#f7f4ec] flex flex-col">
+    <div className="min-h-screen bg-[#7B00E8] text-[#FFFDF5] flex flex-col">
       {/* Sticky Quiz Header & Countdown Timer */}
-      <div className="sticky top-0 z-30 bg-[#f7f4ec]/95 backdrop-blur border-b-2 border-[#173c34] shadow-sm py-3.5 px-4 sm:px-6 lg:px-8">
+      <div className="sticky top-0 z-30 bg-[#5A00B8]/95 backdrop-blur border-b-[3px] border-[#3E007A] shadow-md py-3.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#173c34] text-white flex items-center justify-center font-display font-bold text-base border-2 border-[#173c34] shadow-[2px_2px_0_#e65f45]">
+            <div className="w-10 h-10 rounded-2xl bg-[#CEFF1A] text-[#3E007A] flex items-center justify-center font-bauen font-black text-base border-2 border-[#3E007A] shadow-[2px_2px_0_#3E007A]">
               Q
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-display text-base sm:text-lg font-bold text-[#173c34] line-clamp-1">
+                <h1 className="font-bauen-logo text-base sm:text-lg font-black text-[#FFFDF5] line-clamp-1">
                   {session?.title || 'Live Quiz'}
                 </h1>
                 {timerMode === 'question' ? (
-                  <span className="hidden sm:inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#f7b955] text-[#173c34] border border-[#173c34]">
-                    <FiZap className="w-3 h-3 text-[#173c34]" />
+                  <span className="hidden sm:inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FFD600] text-[#3E007A] border border-[#3E007A]">
+                    <FiZap className="w-3 h-3" />
                     <span>Per-Question ({currentQTimeLimit}s)</span>
                   </span>
                 ) : (
-                  <span className="hidden sm:inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#b5e7d2] text-[#173c34] border border-[#173c34]">
-                    <FiClock className="w-3 h-3 text-[#173c34]" />
+                  <span className="hidden sm:inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#CEFF1A] text-[#3E007A] border border-[#3E007A]">
+                    <FiClock className="w-3 h-3" />
                     <span>Whole Quiz Timer</span>
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[#173c34]/70 hidden sm:block">
-                Answered <span className="font-bold text-[#173c34]">{answeredCount}</span> of {questions.length} questions ({progressPercent}%)
+              <p className="text-xs text-[#FFFDF5]/80 hidden sm:block font-medium">
+                Answered <span className="font-black text-[#CEFF1A]">{answeredCount}</span> of {questions.length} questions ({progressPercent}%)
               </p>
             </div>
           </div>
@@ -284,7 +276,7 @@ function QuizPlayContent() {
             <button
               onClick={() => setShowConfirmModal(true)}
               disabled={isSubmitting}
-              className="hidden sm:inline-flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#e65f45] hover:-translate-y-0.5 active:translate-y-0 border-2 border-[#173c34] shadow-[0_4px_0_#a83a29] transition-all flex-shrink-0"
+              className="hidden sm:inline-flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-black text-[#FFFDF5] bg-[#FF5A36] hover:-translate-y-0.5 active:translate-y-0 border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] transition-all flex-shrink-0"
             >
               <FiSend className="w-3.5 h-3.5" />
               <span>Submit</span>
@@ -292,11 +284,11 @@ function QuizPlayContent() {
           </div>
         </div>
 
-        {/* Progress Bar with Coral fill */}
+        {/* Progress Bar */}
         <div className="max-w-7xl mx-auto mt-3">
-          <div className="w-full h-2.5 bg-[#eef3f0] border border-[#173c34]/30 rounded-full overflow-hidden p-0.5">
+          <div className="w-full h-3 bg-[#3E007A] border border-[#3E007A] rounded-full overflow-hidden p-0.5">
             <div
-              className="h-full bg-[#e65f45] rounded-full transition-all duration-300"
+              className="h-full bg-[#CEFF1A] rounded-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -305,7 +297,7 @@ function QuizPlayContent() {
 
       {/* Main Quiz Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
-        {/* Left/Main Column: Question Card & Controls */}
+        {/* Left/Main Column */}
         <div className="lg:col-span-3 space-y-6">
           <QuestionCard
             question={currentQ}
@@ -322,13 +314,13 @@ function QuizPlayContent() {
               type="button"
               disabled={currentIndex === 0}
               onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
-              className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full text-xs font-bold text-[#173c34] bg-white hover:bg-[#eef3f0] border-2 border-[#173c34] shadow-[2px_2px_0_#173c34] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+              className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full text-xs font-black text-[#3E007A] bg-[#FFFDF5] hover:bg-[#EFE6FF] border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
               <FiArrowLeft className="w-4 h-4" />
               <span>Previous</span>
             </button>
 
-            <div className="text-xs font-bold font-mono text-[#173c34]/60">
+            <div className="text-xs font-black font-mono text-[#CEFF1A]">
               {currentIndex + 1} / {questions.length}
             </div>
 
@@ -336,7 +328,7 @@ function QuizPlayContent() {
               <button
                 type="button"
                 onClick={() => setShowConfirmModal(true)}
-                className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full text-xs font-bold text-white bg-[#e65f45] hover:-translate-y-0.5 border-2 border-[#173c34] shadow-[0_4px_0_#a83a29] transition-all"
+                className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full text-xs font-black text-[#FFFDF5] bg-[#FF5A36] hover:-translate-y-0.5 border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] transition-all"
               >
                 <span>Submit Quiz</span>
                 <FiSend className="w-4 h-4" />
@@ -345,10 +337,10 @@ function QuizPlayContent() {
               <button
                 type="button"
                 onClick={() => setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1))}
-                className="inline-flex items-center space-x-2 px-7 py-2.5 rounded-full text-xs font-bold text-white bg-[#173c34] hover:-translate-y-0.5 border-2 border-[#173c34] shadow-[0_4px_0_#0d2923] transition-all"
+                className="inline-flex items-center space-x-2 px-7 py-2.5 rounded-full text-xs font-black text-[#3E007A] bg-[#CEFF1A] hover:-translate-y-0.5 border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] transition-all"
               >
                 <span>Next</span>
-                <FiArrowRight className="w-4 h-4" />
+                <FiArrowRight className="w-4 h-4 stroke-[3]" />
               </button>
             )}
           </div>
@@ -356,30 +348,27 @@ function QuizPlayContent() {
 
         {/* Right Column: Question Navigator Sidebar */}
         <div className="lg:col-span-1">
-          <div className="bg-white rounded-[2rem] p-6 border-2 border-[#173c34] shadow-[8px_8px_0_#173c34] sticky top-28 space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b-2 border-[#173c34]/10">
-              <h2 className="font-display text-sm font-bold text-[#173c34] uppercase tracking-wider">
+          <div className="bg-[#FFFDF5] text-[#3E007A] rounded-[2rem] p-6 border-[3px] border-[#3E007A] shadow-[8px_8px_0_#3E007A] sticky top-28 space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b-2 border-[#3E007A]/15">
+              <h2 className="font-bauen-logo text-sm font-black text-[#3E007A] uppercase tracking-wider">
                 Question Matrix
               </h2>
-              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#b5e7d2] text-[#173c34] border border-[#173c34]">
+              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#CEFF1A] text-[#3E007A] border border-[#3E007A]">
                 {answeredCount}/{questions.length}
               </span>
             </div>
 
-            {/* Grid of question buttons */}
             <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-4 gap-2">
               {questions.map((q, idx) => {
                 const qId = q.id || q._id;
                 const isAnswered = !!answers[qId];
                 const isCurrent = currentIndex === idx;
 
-                let btnStyles = 'bg-[#fdfbf7] text-[#173c34] border-[#d9ded8] hover:border-[#173c34]';
+                let btnStyles = 'bg-white text-[#3E007A] border border-[#3E007A]/25 hover:border-[#3E007A]';
                 if (isCurrent) {
-                  btnStyles = 'bg-[#f7b955] text-[#173c34] font-black border-2 border-[#173c34] shadow-[2px_2px_0_#173c34]';
+                  btnStyles = 'bg-[#FFD600] text-[#3E007A] font-black border-2 border-[#3E007A] shadow-[2px_2px_0_#3E007A]';
                 } else if (isAnswered) {
-                  btnStyles = 'bg-[#b5e7d2] text-[#173c34] font-bold border-2 border-[#173c34]';
-                } else {
-                  btnStyles = 'bg-white text-[#173c34] border border-[#173c34]/20';
+                  btnStyles = 'bg-[#CEFF1A] text-[#3E007A] font-black border-2 border-[#3E007A]';
                 }
 
                 return (
@@ -396,28 +385,26 @@ function QuizPlayContent() {
               })}
             </div>
 
-            {/* Legend */}
-            <div className="pt-3 border-t border-[#173c34]/10 space-y-2 text-xs font-medium text-[#173c34]/70">
+            <div className="pt-3 border-t-2 border-[#3E007A]/10 space-y-2 text-xs font-semibold text-[#5A3D82]">
               <div className="flex items-center space-x-2">
-                <div className="w-3.5 h-3.5 rounded bg-[#f7b955] border border-[#173c34]" />
+                <div className="w-3.5 h-3.5 rounded bg-[#FFD600] border border-[#3E007A]" />
                 <span>Current Question</span>
               </div>
               <div className="flex items-center space-x-2">
-                <div className="w-3.5 h-3.5 rounded bg-[#b5e7d2] border border-[#173c34]" />
+                <div className="w-3.5 h-3.5 rounded bg-[#CEFF1A] border border-[#3E007A]" />
                 <span>Answered</span>
               </div>
               <div className="flex items-center space-x-2">
-                <div className="w-3.5 h-3.5 rounded bg-white border border-[#173c34]/30" />
+                <div className="w-3.5 h-3.5 rounded bg-white border border-[#3E007A]/30" />
                 <span>Unanswered</span>
               </div>
             </div>
 
-            {/* Mobile / sidebar submit button */}
             <button
               type="button"
               onClick={() => setShowConfirmModal(true)}
               disabled={isSubmitting}
-              className="w-full py-3 px-4 rounded-full font-bold text-xs uppercase tracking-wider text-white bg-[#e65f45] hover:-translate-y-0.5 border-2 border-[#173c34] shadow-[0_4px_0_#a83a29] transition-all flex items-center justify-center space-x-2"
+              className="w-full py-3 px-4 rounded-full font-black text-xs uppercase tracking-wider text-[#FFFDF5] bg-[#FF5A36] hover:-translate-y-0.5 border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] transition-all flex items-center justify-center space-x-2"
             >
               <FiSend className="w-4 h-4" />
               <span>Submit Quiz Now</span>
@@ -428,22 +415,22 @@ function QuizPlayContent() {
 
       {/* Submit Confirmation Modal */}
       {showConfirmModal && (
-        <div className="fixed inset-0 z-50 bg-[#173c34]/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#f7f4ec] rounded-[2.25rem] max-w-md w-full p-6 sm:p-8 border-3 border-[#173c34] shadow-[12px_12px_0_#173c34] transition-all animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 z-50 bg-[#24004A]/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#FFFDF5] text-[#3E007A] rounded-[2.25rem] max-w-md w-full p-6 sm:p-8 border-[4px] border-[#3E007A] shadow-[12px_12px_0_#CEFF1A]">
             <div className="text-center space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-[#f7b955] border-2 border-[#173c34] text-[#173c34] flex items-center justify-center mx-auto shadow-[3px_3px_0_#173c34]">
+              <div className="w-14 h-14 rounded-2xl bg-[#CEFF1A] border-2 border-[#3E007A] text-[#3E007A] flex items-center justify-center mx-auto shadow-[3px_3px_0_#3E007A]">
                 <FiCheckCircle className="w-7 h-7" />
               </div>
-              <h3 className="font-display text-2xl font-bold text-[#173c34]">Ready to Submit?</h3>
-              <p className="text-sm text-[#173c34]/80">
-                You have answered <span className="font-bold text-[#173c34]">{answeredCount}</span> of{' '}
-                <span className="font-bold text-[#173c34]">{questions.length}</span> questions.
+              <h3 className="font-bauen-logo text-2xl font-black text-[#3E007A]">Ready to Submit?</h3>
+              <p className="text-sm font-medium text-[#5A3D82]">
+                You have answered <span className="font-black text-[#3E007A]">{answeredCount}</span> of{' '}
+                <span className="font-black text-[#3E007A]">{questions.length}</span> questions.
               </p>
               {unansweredCount > 0 && (
-                <div className="p-3 bg-[#fff0ed] rounded-2xl border-2 border-[#e65f45] text-[#173c34] text-xs font-semibold text-left flex items-start space-x-2">
-                  <FiAlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#e65f45]" />
+                <div className="p-3 bg-[#FFE4DC] rounded-2xl border-2 border-[#FF5A36] text-[#3E007A] text-xs font-bold text-left flex items-start space-x-2">
+                  <FiAlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#FF5A36]" />
                   <span>
-                    You have <span className="font-bold text-[#e65f45]">{unansweredCount}</span> unanswered question
+                    You have <span className="font-black text-[#FF5A36]">{unansweredCount}</span> unanswered question
                     {unansweredCount > 1 ? 's' : ''}. Unanswered questions receive 0 points.
                   </span>
                 </div>
@@ -455,7 +442,7 @@ function QuizPlayContent() {
                 type="button"
                 onClick={() => setShowConfirmModal(false)}
                 disabled={isSubmitting}
-                className="px-5 py-2.5 rounded-full text-xs font-bold text-[#173c34] bg-white hover:bg-[#eef3f0] border-2 border-[#173c34] transition-all"
+                className="px-5 py-2.5 rounded-full text-xs font-black text-[#3E007A] bg-white hover:bg-[#EFE6FF] border-2 border-[#3E007A] transition-all"
               >
                 Review Answers
               </button>
@@ -463,10 +450,10 @@ function QuizPlayContent() {
                 type="button"
                 onClick={submitQuiz}
                 disabled={isSubmitting}
-                className="px-6 py-2.5 rounded-full text-xs font-bold text-white bg-[#e65f45] hover:-translate-y-0.5 border-2 border-[#173c34] shadow-[0_4px_0_#a83a29] transition-all flex items-center space-x-1.5"
+                className="px-6 py-2.5 rounded-full text-xs font-black text-[#3E007A] bg-[#CEFF1A] hover:-translate-y-0.5 border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] transition-all flex items-center space-x-1.5"
               >
                 {isSubmitting ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-[#3E007A] border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
                     <FiSend className="w-3.5 h-3.5" />

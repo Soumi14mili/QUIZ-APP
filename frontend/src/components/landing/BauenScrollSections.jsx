@@ -5,6 +5,14 @@ import Link from 'next/link';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { FiArrowRight, FiAward, FiClock, FiShield } from 'react-icons/fi';
+import {
+  LowPolyPortalIllustration,
+  LowPolyClockRocketIllustration,
+  LowPolyTrophyCrownIllustration,
+  LowPolyCloudCompanion,
+  LowPolyServerTower,
+  LowPolyGemSpark,
+} from './BauenIllustrations';
 
 const STEPS = [
   {
@@ -13,6 +21,7 @@ const STEPS = [
     body: 'Enter with your student account or room join code and see every live assessment.',
     badgeBg: 'bg-[#CEFF1A] text-[#3E007A]',
     icon: FiShield,
+    Illustration: LowPolyPortalIllustration,
   },
   {
     num: '02',
@@ -20,6 +29,7 @@ const STEPS = [
     body: 'Race whole-quiz or per-question timers inside a crisp, distraction-free arena.',
     badgeBg: 'bg-[#FFD600] text-[#3E007A]',
     icon: FiClock,
+    Illustration: LowPolyClockRocketIllustration,
   },
   {
     num: '03',
@@ -27,6 +37,7 @@ const STEPS = [
     body: 'Server-verified scores and millisecond completion times lock your spot on the board.',
     badgeBg: 'bg-[#FF5A36] text-[#FFFDF5]',
     icon: FiAward,
+    Illustration: LowPolyTrophyCrownIllustration,
   },
 ];
 
@@ -68,7 +79,7 @@ const PODIUM_SAMPLE = [
 
 /**
  * Full-page scroll-choreographed sections below the Bauen hero:
- * progress bar, kinetic ticker, 3-step cards, podium preview, lime CTA, and footer.
+ * progress bar, kinetic ticker, illustrated 3-step cards, podium preview, lime CTA, and footer.
  */
 export default function BauenScrollSections() {
   const { isAuthenticated, isAdmin } = useAuth();
@@ -95,7 +106,7 @@ export default function BauenScrollSections() {
   });
   const tickerX = useTransform(tickerProgress, [0, 1], ['0%', '-28%']);
 
-  // Steps parallax depth offset (desktop asymmetric stagger without mobile shadow overlap)
+  // Steps parallax depth offset
   const stepsRef = useRef(null);
   const { scrollYProgress: stepsProgress } = useScroll({
     target: stepsRef,
@@ -104,14 +115,14 @@ export default function BauenScrollSections() {
   const middleCardY = useTransform(stepsProgress, [0, 1], [12, -10]);
   const rightCardY = useTransform(stepsProgress, [0, 1], [20, -6]);
 
-  // Final CTA card gentle scale & lift
+  // Final CTA card gentle scale & lift (completes at document bottom)
   const ctaRef = useRef(null);
   const { scrollYProgress: ctaProgress } = useScroll({
     target: ctaRef,
-    offset: ['start end', 'center center'],
+    offset: ['start end', 'end end'],
   });
-  const ctaScale = useTransform(ctaProgress, [0, 1], [0.94, 1]);
-  const ctaY = useTransform(ctaProgress, [0, 1], [32, 0]);
+  const ctaScale = useTransform(ctaProgress, [0, 1], [0.95, 1]);
+  const ctaY = useTransform(ctaProgress, [0, 1], [28, 0]);
 
   return (
     <>
@@ -146,7 +157,7 @@ export default function BauenScrollSections() {
         </motion.div>
       </div>
 
-      {/* 2. How CloudQuest Works */}
+      {/* 2. How CloudQuest Works (with bespoke low-poly illustrations per card) */}
       <section
         id="how-it-works"
         ref={stepsRef}
@@ -156,6 +167,16 @@ export default function BauenScrollSections() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(206,255,26,0.12)_0%,transparent_45%)]"
         />
+
+        {/* Floating decorative gem */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ y: [0, -10, 0], rotate: [0, 12, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute right-10 top-12 hidden lg:block opacity-85"
+        >
+          <LowPolyGemSpark className="w-11 h-11" color="#FFD600" />
+        </motion.div>
 
         <div className="relative z-10 mx-auto max-w-6xl">
           <motion.div
@@ -182,6 +203,7 @@ export default function BauenScrollSections() {
           <div className="grid gap-6 md:grid-cols-3">
             {STEPS.map((step, index) => {
               const Icon = step.icon;
+              const StepIllustration = step.Illustration;
               const parallaxStyle =
                 index === 1
                   ? { y: middleCardY }
@@ -201,25 +223,34 @@ export default function BauenScrollSections() {
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     whileHover={{ y: -6 }}
-                    className="h-full rounded-[2rem] border-[3px] border-[#3E007A] bg-[#5A00B8] p-7 shadow-[0_10px_0_#3E007A] transition-colors hover:bg-[#5200AA]"
+                    className="h-full rounded-[2rem] border-[3px] border-[#3E007A] bg-[#5A00B8] p-7 shadow-[0_10px_0_#3E007A] transition-colors hover:bg-[#5200AA] flex flex-col justify-between"
                   >
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] ${step.badgeBg}`}
-                      >
-                        <Icon className="h-6 w-6 stroke-[2.5]" />
-                      </span>
-                      <span className="font-bauen text-3xl text-[#FFFDF5]/30">
-                        {step.num}
-                      </span>
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`grid h-12 w-12 place-items-center rounded-2xl border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] ${step.badgeBg}`}
+                        >
+                          <Icon className="h-6 w-6 stroke-[2.5]" />
+                        </span>
+                        <span className="font-bauen text-3xl text-[#FFFDF5]/30">
+                          {step.num}
+                        </span>
+                      </div>
+
+                      {/* Illustrated scene inside each card */}
+                      <div className="my-5 flex items-center justify-center rounded-2xl border-2 border-[#3E007A]/60 bg-[#4A0096] py-4">
+                        <StepIllustration className="w-28 h-22 drop-shadow-[0_6px_0_rgba(36,0,74,0.65)]" />
+                      </div>
                     </div>
 
-                    <h3 className="font-bauen-logo mt-7 text-xl sm:text-2xl font-black text-[#FFFDF5]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm font-medium leading-relaxed text-[#FFFDF5]/80">
-                      {step.body}
-                    </p>
+                    <div>
+                      <h3 className="font-bauen-logo text-xl sm:text-2xl font-black text-[#FFFDF5]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-sm font-medium leading-relaxed text-[#FFFDF5]/80">
+                        {step.body}
+                      </p>
+                    </div>
                   </motion.div>
                 </motion.div>
               );
@@ -243,7 +274,7 @@ export default function BauenScrollSections() {
           <motion.div
             initial={{ opacity: 0, x: -28 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 space-y-6"
           >
@@ -270,8 +301,18 @@ export default function BauenScrollSections() {
             </div>
           </motion.div>
 
-          {/* Right Podium Showcase (Static illustrative sample ranks) */}
-          <div className="lg:col-span-7">
+          {/* Right Podium Showcase */}
+          <div className="lg:col-span-7 relative">
+            {/* Floating Trophy Illustration perched above podium */}
+            <motion.div
+              aria-hidden="true"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -top-10 right-6 hidden sm:block z-20"
+            >
+              <LowPolyTrophyCrownIllustration className="w-24 h-20 drop-shadow-[0_8px_0_#3E007A]" />
+            </motion.div>
+
             <div className="rounded-[2.25rem] border-[4px] border-[#3E007A] bg-[#5A00B8] p-6 sm:p-8 shadow-[0_14px_0_#3E007A]">
               <div className="mb-5 flex items-center justify-between">
                 <span className="text-xs font-black uppercase tracking-wider text-[#CEFF1A]">
@@ -288,7 +329,7 @@ export default function BauenScrollSections() {
                     key={entry.place}
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
+                    viewport={{ once: true, amount: 0.2 }}
                     transition={{
                       duration: 0.5,
                       delay: entry.delay,
@@ -321,13 +362,13 @@ export default function BauenScrollSections() {
         </div>
       </section>
 
-      {/* 4. Final Lime CTA Card */}
+      {/* 4. Final Lime CTA Card with Corner Mascot Illustrations */}
       <section ref={ctaRef} className="bg-[#7B00E8] px-5 sm:px-8 pb-24 pt-10">
         <motion.div
           style={{ scale: ctaScale, y: ctaY }}
           className="relative mx-auto max-w-5xl rounded-[2.5rem] border-[4px] border-[#3E007A] bg-[#CEFF1A] px-6 py-14 sm:py-20 text-center text-[#3E007A] shadow-[0_14px_0_#3E007A]"
         >
-          {/* Floating playful micro-accents */}
+          {/* Floating playful micro-accents & Bauen Mascots */}
           <motion.span
             aria-hidden="true"
             animate={{ y: [0, -8, 0], rotate: [-8, 6, -8] }}
@@ -341,10 +382,23 @@ export default function BauenScrollSections() {
             aria-hidden="true"
             animate={{ y: [0, 8, 0], rotate: [8, -6, 8] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute bottom-7 right-8 hidden sm:grid h-11 w-11 place-items-center rounded-2xl border-2 border-[#3E007A] bg-[#26B4FF] text-[#FFFDF5] font-bauen text-lg shadow-[0_4px_0_#3E007A]"
+            className="pointer-events-none absolute top-7 right-8 hidden sm:grid h-11 w-11 place-items-center rounded-2xl border-2 border-[#3E007A] bg-[#26B4FF] text-[#FFFDF5] font-bauen text-lg shadow-[0_4px_0_#3E007A]"
           >
             ⚡
           </motion.span>
+
+          <div className="pointer-events-none absolute -bottom-5 left-8 hidden md:block">
+            <LowPolyCloudCompanion className="w-24 h-18" />
+          </div>
+
+          <motion.div
+            aria-hidden="true"
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -bottom-5 right-8 hidden md:block"
+          >
+            <LowPolyServerTower className="w-18 h-22" />
+          </motion.div>
 
           <span className="block text-xs font-black uppercase tracking-[0.18em] text-[#3E007A]/80 mb-3">
             YOUR NEXT RANK IS WAITING

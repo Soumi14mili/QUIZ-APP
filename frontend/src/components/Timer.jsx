@@ -13,13 +13,10 @@ const Timer = ({
 }) => {
   const hasTriggeredRef = useRef(false);
 
-  // Compute total duration in milliseconds
   const totalDurationMs = durationSeconds
     ? durationSeconds * 1000
     : durationMs || 900000;
 
-  // In 'question' mode, count down from totalDurationMs directly
-  // In 'quiz' mode, calculate remaining using startedAt and Date.now()
   const calculateRemaining = () => {
     if (mode === 'question') {
       return totalDurationMs;
@@ -34,7 +31,6 @@ const Timer = ({
 
   const [remainingMs, setRemainingMs] = useState(calculateRemaining);
 
-  // Reset when resetKey or totalDurationMs changes
   useEffect(() => {
     hasTriggeredRef.current = false;
     const initialRemaining = calculateRemaining();
@@ -74,27 +70,22 @@ const Timer = ({
     return () => clearInterval(interval);
   }, [mode, totalDurationMs, startedAt, resetKey, onTimeUp]);
 
-  // Format display as MM:SS (or SSs if under a minute)
   const totalSeconds = Math.ceil(remainingMs / 1000);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 
-  // Badge & alert styling
-  let containerStyle = 'bg-[#f7b955] text-[#173c34] border-2 border-[#173c34] shadow-[3px_3px_0_#173c34]';
+  let containerStyle = 'bg-[#CEFF1A] text-[#3E007A] border-2 border-[#3E007A] shadow-[3px_3px_0_#3E007A]';
   let badgeText = mode === 'question' ? 'Question Timer' : 'Total Time Left';
 
   if (remainingMs <= 10000) {
-    containerStyle = 'bg-[#ffb6aa] text-[#173c34] border-2 border-[#e65f45] shadow-[3px_3px_0_#e65f45] animate-pulse';
+    containerStyle = 'bg-[#FF5A36] text-[#FFFDF5] border-2 border-[#3E007A] shadow-[3px_3px_0_#3E007A] animate-pulse';
     badgeText = mode === 'question' ? 'Hurry! Expiring...' : 'Time almost up!';
-  } else if (remainingMs <= 30000) {
-    containerStyle = 'bg-[#ffb6aa] text-[#173c34] border-2 border-[#e65f45] shadow-[3px_3px_0_#e65f45]';
-    badgeText = mode === 'question' ? '< 30s left' : '< 30s left';
   } else if (remainingMs <= 60000) {
-    containerStyle = 'bg-[#ffb6aa] text-[#173c34] border-2 border-[#173c34] shadow-[3px_3px_0_#173c34]';
-    badgeText = '< 1 Min Left';
+    containerStyle = 'bg-[#FFD600] text-[#3E007A] border-2 border-[#3E007A] shadow-[3px_3px_0_#3E007A]';
+    badgeText = remainingMs <= 30000 ? '< 30s left' : '< 1 Min Left';
   } else if (mode === 'quiz' && remainingMs < 300000) {
-    containerStyle = 'bg-[#f7b955] text-[#173c34] border-2 border-[#173c34] shadow-[3px_3px_0_#173c34]';
+    containerStyle = 'bg-[#FFD600] text-[#3E007A] border-2 border-[#3E007A] shadow-[3px_3px_0_#3E007A]';
     badgeText = '< 5 Mins Left';
   }
 
@@ -104,21 +95,21 @@ const Timer = ({
       role="timer"
       aria-label={`Time remaining: ${formattedTime}`}
     >
-      <div className="w-8 h-8 rounded-full bg-white/70 border border-[#173c34]/20 flex items-center justify-center flex-shrink-0">
+      <div className="w-8 h-8 rounded-full bg-[#FFFDF5] border-2 border-[#3E007A] flex items-center justify-center flex-shrink-0">
         {remainingMs <= 10000 ? (
-          <FiAlertTriangle className="w-4 h-4 text-[#e65f45] animate-bounce" />
+          <FiAlertTriangle className="w-4 h-4 text-[#FF5A36] animate-bounce" />
         ) : mode === 'question' ? (
-          <FiZap className="w-4 h-4 text-[#173c34]" />
+          <FiZap className="w-4 h-4 text-[#3E007A]" />
         ) : (
-          <FiClock className="w-4 h-4 text-[#173c34]" />
+          <FiClock className="w-4 h-4 text-[#3E007A]" />
         )}
       </div>
 
       <div className="flex flex-col text-left">
-        <span className="text-[10px] uppercase tracking-wider font-extrabold opacity-75">
+        <span className="text-[10px] uppercase tracking-wider font-black opacity-85">
           {badgeText}
         </span>
-        <span className="text-xl font-display font-bold leading-none tracking-tight">
+        <span className="text-xl font-bauen-logo font-black leading-none tracking-tight">
           {formattedTime}
         </span>
       </div>

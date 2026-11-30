@@ -9,13 +9,13 @@
   }
 
   body {
-    background-color: #f5f3ec;
-    color: #18332c;
+    background-color: #7B00E8;
+    color: #FFFDF5;
   }
 
   ::selection {
-    background-color: #f6c453;
-    color: #18332c;
+    background-color: #CEFF1A;
+    color: #3E007A;
   }
 }
 
@@ -89,16 +89,16 @@ html.dark .bg-dot-pattern-dark {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f7f4ec;
+  background: #4A008F;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8dedb;
+  background: #CEFF1A;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #173c34;
+  background: #FFD600;
 }
 
 /* Pulse animation utility */
