@@ -260,3 +260,30 @@ npm run start
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `NEXT_PUBLIC_ADMIN_SECRET_KEY`
 4. Deploy! Vercel builds static and dynamic Next.js App Router pages automatically.
+
+---
+
+## 🛠️ Operational Notes & Credits
+
+### Instructor & Admin Access
+- **UI Portal**: Navigate to `/admin/login` or register a new instructor account at `/admin/register` using `NEXT_PUBLIC_ADMIN_SECRET_KEY`.
+- **Promote an Existing User via SQL**:
+  ```sql
+  UPDATE public.profiles SET role = 'admin' WHERE email = 'instructor@example.com';
+  ```
+
+### Legacy Express Backend (`backend/`)
+The `backend/` directory contains an earlier standalone Express + `pg` + JWT/bcrypt API server (`server.js`, `routes/*`, `db/schema.sql`, `utils/seed.js`) kept for fallback/reference. Active Next.js pages communicate directly with **Supabase** via `frontend/src/lib/supabase.js`.
+
+### Contributing
+1. Fork or branch from `main` (`git checkout -b feat/your-feature`).
+2. Run `npm --prefix frontend run build` before committing to ensure static & dynamic Next.js routes compile cleanly.
+3. Open a Pull Request describing your changes and visual/functional verification.
+
+---
+
+## 💖 Credits
+
+Made with ♡ by **Soumili & Swarnendu**
+
+Licensed under the [MIT License](LICENSE).
