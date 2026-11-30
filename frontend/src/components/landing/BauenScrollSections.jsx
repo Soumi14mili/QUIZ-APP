@@ -95,14 +95,14 @@ export default function BauenScrollSections() {
   });
   const tickerX = useTransform(tickerProgress, [0, 1], ['0%', '-28%']);
 
-  // Steps parallax depth offset
+  // Steps parallax depth offset (desktop asymmetric stagger without mobile shadow overlap)
   const stepsRef = useRef(null);
   const { scrollYProgress: stepsProgress } = useScroll({
     target: stepsRef,
     offset: ['start end', 'end start'],
   });
-  const middleCardY = useTransform(stepsProgress, [0, 1], [24, -24]);
-  const rightCardY = useTransform(stepsProgress, [0, 1], [40, -10]);
+  const middleCardY = useTransform(stepsProgress, [0, 1], [12, -10]);
+  const rightCardY = useTransform(stepsProgress, [0, 1], [20, -6]);
 
   // Final CTA card gentle scale & lift
   const ctaRef = useRef(null);
@@ -190,37 +190,37 @@ export default function BauenScrollSections() {
                   : undefined;
 
               return (
-                <motion.div
-                  key={step.num}
-                  style={parallaxStyle}
-                  initial={{ opacity: 0, y: 36 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{ y: -6 }}
-                  className="rounded-[2rem] border-[3px] border-[#3E007A] bg-[#5A00B8] p-7 shadow-[0_10px_0_#3E007A] transition-colors hover:bg-[#5200AA]"
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`grid h-12 w-12 place-items-center rounded-2xl border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] ${step.badgeBg}`}
-                    >
-                      <Icon className="h-6 w-6 stroke-[2.5]" />
-                    </span>
-                    <span className="font-bauen text-3xl text-[#FFFDF5]/30">
-                      {step.num}
-                    </span>
-                  </div>
+                <motion.div key={step.num} style={parallaxStyle}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 36 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.1,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    whileHover={{ y: -6 }}
+                    className="h-full rounded-[2rem] border-[3px] border-[#3E007A] bg-[#5A00B8] p-7 shadow-[0_10px_0_#3E007A] transition-colors hover:bg-[#5200AA]"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`grid h-12 w-12 place-items-center rounded-2xl border-2 border-[#3E007A] shadow-[0_4px_0_#3E007A] ${step.badgeBg}`}
+                      >
+                        <Icon className="h-6 w-6 stroke-[2.5]" />
+                      </span>
+                      <span className="font-bauen text-3xl text-[#FFFDF5]/30">
+                        {step.num}
+                      </span>
+                    </div>
 
-                  <h3 className="font-bauen-logo mt-7 text-xl sm:text-2xl font-black text-[#FFFDF5]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm font-medium leading-relaxed text-[#FFFDF5]/80">
-                    {step.body}
-                  </p>
+                    <h3 className="font-bauen-logo mt-7 text-xl sm:text-2xl font-black text-[#FFFDF5]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm font-medium leading-relaxed text-[#FFFDF5]/80">
+                      {step.body}
+                    </p>
+                  </motion.div>
                 </motion.div>
               );
             })}

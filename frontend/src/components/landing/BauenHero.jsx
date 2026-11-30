@@ -54,19 +54,19 @@ export default function BauenHero() {
           initial={{ y: 16 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-20 mx-auto max-w-4xl text-center -mb-5 sm:-mb-8 md:-mb-11 select-none"
+          className="pointer-events-none relative z-20 mx-auto max-w-4xl text-center -mb-5 sm:-mb-8 md:-mb-11 select-none"
         >
           <div className="relative inline-block">
             {/* Left Micro-Doodle: Tilted Coral Wrench */}
             <motion.div
               aria-hidden="true"
               style={{ y: wrenchY }}
-              animate={{ rotate: [-14, -6, -14] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
               className="pointer-events-none absolute -left-4 sm:-left-9 top-2 sm:top-4 z-30"
             >
-              <svg
+              <motion.svg
                 viewBox="0 0 48 48"
+                animate={{ rotate: [-14, -6, -14] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="h-9 w-9 sm:h-12 sm:w-12 drop-shadow-[0_4px_0_#3E007A]"
               >
                 <path
@@ -76,19 +76,19 @@ export default function BauenHero() {
                   strokeWidth="2.5"
                   strokeLinejoin="round"
                 />
-              </svg>
+              </motion.svg>
             </motion.div>
 
-            {/* Center Micro-Doodle: Golden Coin Badge */}
+            {/* Center Micro-Doodle: Golden Coin Badge (negative margins preserve centering under Framer Motion transforms) */}
             <motion.div
               aria-hidden="true"
               style={{ y: coinY }}
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-              className="pointer-events-none absolute left-[52%] top-[44%] -translate-x-1/2 -translate-y-1/2 z-30"
+              className="pointer-events-none absolute left-[52%] top-[44%] -ml-4 -mt-4 sm:-ml-[22px] sm:-mt-[22px] z-30"
             >
-              <svg
+              <motion.svg
                 viewBox="0 0 44 44"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
                 className="h-8 w-8 sm:h-11 sm:w-11 drop-shadow-[0_4px_0_#3E007A]"
               >
                 <circle
@@ -113,19 +113,19 @@ export default function BauenHero() {
                   strokeWidth="3"
                   strokeLinecap="round"
                 />
-              </svg>
+              </motion.svg>
             </motion.div>
 
             {/* Right Micro-Doodle: Cyan Mouse Cursor Arrow */}
             <motion.div
               aria-hidden="true"
               style={{ y: cursorY }}
-              animate={{ x: [0, 3, 0], y: [0, -4, 0] }}
-              transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
               className="pointer-events-none absolute -right-3 sm:-right-6 bottom-1 sm:bottom-2 z-30"
             >
-              <svg
+              <motion.svg
                 viewBox="0 0 40 44"
+                animate={{ x: [0, 3, 0], y: [0, -4, 0] }}
+                transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
                 className="h-8 w-8 sm:h-11 sm:w-11 drop-shadow-[0_4px_0_#3E007A]"
               >
                 <path
@@ -135,7 +135,7 @@ export default function BauenHero() {
                   strokeWidth="2.8"
                   strokeLinejoin="round"
                 />
-              </svg>
+              </motion.svg>
             </motion.div>
 
             <h1 className="font-bauen text-[clamp(2.25rem,9.2vw,6.85rem)] uppercase leading-[0.88] tracking-[0.01em] text-[#FFFDF5] text-shadow-bauen">

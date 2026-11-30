@@ -55,10 +55,12 @@ export default function BauenShowcaseCapsule({ scrollYProgress }) {
       initial={{ y: 18, scale: 0.985 }}
       animate={{ y: 0, scale: 1 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className="relative z-10 mx-auto w-full max-w-[980px]"
+      className={`relative mx-auto w-full max-w-[980px] ${
+        isPlaying ? 'z-30' : 'z-10'
+      }`}
     >
       <div
-        className={`relative overflow-hidden border-[4px] border-[#3E007A] bg-[#2D0E3D] shadow-[0_14px_0_#3E007A,0_28px_60px_rgba(24,0,58,0.45)] transition-all duration-500 ${
+        className={`relative flex flex-col overflow-hidden border-[4px] border-[#3E007A] bg-[#2D0E3D] shadow-[0_14px_0_#3E007A,0_28px_60px_rgba(24,0,58,0.45)] transition-all duration-500 ${
           isPlaying
             ? 'rounded-[2.25rem] sm:rounded-[3.5rem] min-h-[390px] sm:min-h-[430px]'
             : 'rounded-[3.5rem] sm:rounded-[9999px] h-[270px] sm:h-[380px] md:h-[430px] lg:h-[460px]'
@@ -238,7 +240,7 @@ export default function BauenShowcaseCapsule({ scrollYProgress }) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.25 }}
-              className="relative z-20 flex h-full w-full items-center justify-center"
+              className="relative z-20 flex flex-1 w-full items-center justify-center"
             >
               <motion.button
                 type="button"
@@ -266,7 +268,7 @@ export default function BauenShowcaseCapsule({ scrollYProgress }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-20 flex h-full w-full flex-col justify-between bg-[#3E007A]/92 backdrop-blur-md p-5 sm:p-8 lg:px-14 text-[#FFFDF5]"
+              className="relative z-20 flex flex-1 w-full flex-col justify-between bg-[#3E007A]/[0.92] backdrop-blur-md p-5 sm:p-8 lg:px-14 pt-8 sm:pt-11 text-[#FFFDF5]"
             >
               {/* Demo Top Bar */}
               <div className="flex items-center justify-between gap-3">
