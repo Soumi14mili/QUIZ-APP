@@ -12,8 +12,21 @@ module.exports = {
         sans: ['Plus Jakarta Sans', 'Manrope', 'sans-serif'],
         display: ['Fraunces', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
+        bauen: ['Titan One', 'Rubik', 'sans-serif'],
+        bauenLogo: ['Rubik', 'sans-serif'],
       },
       colors: {
+        bauen: {
+          purple: '#7B00E8',
+          ray: '#6B00CE',
+          deep: '#3E007A',
+          card: '#5A00B8',
+          cream: '#FFFDF5',
+          lime: '#CEFF1A',
+          wrench: '#FF5A36',
+          coin: '#FFD600',
+          cursor: '#26B4FF',
+        },
         brand: {
           DEFAULT: '#13382e',
           dark: '#0d2923',

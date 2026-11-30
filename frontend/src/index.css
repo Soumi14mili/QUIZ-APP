@@ -23,6 +23,42 @@
   font-family: 'Fraunces', Georgia, serif;
 }
 
+.font-bauen {
+  font-family: 'Titan One', 'Rubik', sans-serif;
+}
+
+.font-bauen-logo {
+  font-family: 'Rubik', sans-serif;
+}
+
+/* Bauen electric purple sunburst rays radiating from center-top */
+.bg-bauen-sunburst {
+  background-color: #7B00E8;
+  background-image: repeating-conic-gradient(
+    from 0deg at 50% 42%,
+    #7B00E8 0deg 10deg,
+    #6B00CE 10deg 20deg
+  );
+}
+
+/* Chunky 3D extruded text shadows matching Bauen Dribbble spec */
+.text-shadow-bauen {
+  text-shadow:
+    0 2px 0 #3E007A,
+    0 4px 0 #3E007A,
+    0 6px 0 #3E007A,
+    0 8px 0 #3E007A,
+    0 10px 0 #3E007A,
+    0 14px 24px rgba(32, 0, 74, 0.45);
+}
+
+.text-shadow-bauen-sm {
+  text-shadow:
+    0 2px 0 #3E007A,
+    0 4px 0 #3E007A,
+    0 6px 12px rgba(32, 0, 74, 0.35);
+}
+
 /* Background dot patterns matching Figma */
 .bg-dot-pattern {
   background-image: radial-gradient(rgba(24, 51, 44, 0.12) 1.5px, transparent 1.5px);

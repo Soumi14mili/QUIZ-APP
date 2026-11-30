@@ -14,8 +14,8 @@ const Navbar = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Hide Navbar completely on the full-screen quiz play page
-  if (pathname?.startsWith('/quiz/')) {
+  // Hide global Navbar on the landing page (uses integrated Bauen header) and full-screen quiz play page
+  if (pathname === '/' || pathname?.startsWith('/quiz/')) {
     return null;
   }
 
