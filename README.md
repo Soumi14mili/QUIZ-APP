@@ -56,3 +56,35 @@ CloudQuest uses a unified **Bauen-inspired low-poly arcade aesthetic** across ev
 - Wrapped in `<MotionConfig reducedMotion="user">` so OS reduced-motion preferences are respected automatically.
 - **2.5D Capsule Parallax**: Five independent low-poly SVG layers (`sky`, `mountains`, `lake`, `autumn forest & pier`, `foreground rocks`) translate at distinct speeds via `useScroll` + `useTransform`.
 - **Full-Page Storytelling**: Top spring-damped progress bar (`useSpring`), horizontal scroll-scrubbed kinetic ticker, staggered `whileInView` step cards, and a scroll-scaled lime CTA banner.
+
+---
+
+## 🚀 Product Workflows & Features
+
+### 1. Interactive Landing Showcase (`/`)
+Clicking the centered electric lime **Play (`▶`)** button inside the stadium-pill showcase smoothly opens an in-capsule interactive AWS sample question with instant correctness feedback and direct entry into the live arena.
+
+<p align="center">
+  <img src="./docs/assets/arena-showcase.svg" alt="CloudQuest Low-Poly Stadium Showcase & Interactive Play Demo" width="100%" />
+</p>
+
+### 2. Student Quiz Arena & Timer Modes
+<p align="center">
+  <img src="./docs/assets/student-flow.svg" alt="Student Quiz Flow" width="100%" />
+</p>
+
+- **Room Join by Code or Live Card**: Students sign in via Supabase Auth (`/login` or `/register`), enter a 6-character `join_code` on `/dashboard`, or launch any `live` session directly.
+- **Two Configurable Timer Modes**:
+  - **`quiz` (Whole Quiz Timer)**: Single server-anchored countdown (`attempt.started_at` vs `duration_seconds` / `duration_minutes`); auto-submits when time reaches `00:00`.
+  - **`question` (Per-Question Timer)**: Independent countdown per question (`questions.time_limit_seconds`) that auto-advances through the deck and auto-submits after the final question.
+- **Distraction-Free Play (`/quiz/[sessionId]`)**: Hides the top navigation bar, persists draft answers in `sessionStorage`, warns before accidental page reload (`beforeunload`), and provides a live **Question Matrix** sidebar.
+- **Instant Results & Answer Key (`/results/[attemptId]`)**: Shows total score, accuracy percentage, `MM:SS` elapsed time, performance tier badge, and a per-question `ResultCard` solution breakdown.
+
+### 3. Instructor & Admin Console (`/admin/*`)
+<p align="center">
+  <img src="./docs/assets/instructor-flow.svg" alt="Instructor Console Workflow" width="100%" />
+</p>
+
+- **Session Lifecycle Manager (`/admin/dashboard`)**: Create/edit sessions (`SessionForm`), auto-generate 6-character join codes, switch status (`draft` → `live` → `ended`) inline, filter/search sessions, and monitor participant submission counts.
+- **Question Bank Builder (`/admin/sessions/[id]/questions`)**: Add, edit, delete, and reorder (`↑` / `↓` `sort_order`) 4-option (`A`–`D`) MCQs with per-question `time_limit_seconds` and session-level timer mode toggling.
+- **One-Click CSV Reporting**: Export ranked student results (`Rank, Student Name, Score, Total Questions, Time Taken (s)`) straight from the console.
