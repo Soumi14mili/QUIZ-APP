@@ -201,3 +201,62 @@ $$\text{Rank} = \text{ROW\_NUMBER}() \text{ OVER } (\text{ORDER BY } \text{score
 <p align="center">
   <img src="./docs/assets/podium-showcase.svg" alt="CloudQuest Tiebreaker Podium Ranking" width="100%" />
 </p>
+
+---
+
+## 💻 Getting Started (Local Development)
+
+### 1. Prerequisites
+- **Node.js** `>= 18.x`
+- **npm** (or `pnpm`)
+- A **Supabase** project ([supabase.com](https://supabase.com))
+
+### 2. Apply Supabase Migrations
+Run both SQL migration files in order inside your Supabase **SQL Editor** (or via Supabase CLI):
+1. `supabase/migrations/20261123211500_cloudquest_init.sql`
+2. `supabase/migrations/20261124150000_add_timer_modes_seconds.sql`
+
+### 3. Configure Environment Variables
+Inside `frontend/`, copy `.env.example` to `.env.local`:
+
+```bash
+cd frontend
+cp .env.example .env.local
+```
+
+Update `frontend/.env.local` with your Supabase credentials:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-publishable-key
+NEXT_PUBLIC_ADMIN_SECRET_KEY=Admin@CloudQuest2026
+```
+
+### 4. Install Dependencies & Run Locally
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Visit **http://localhost:3000** in your browser. To verify a production build locally:
+
+```bash
+npm run build
+npm run start
+```
+
+---
+
+## 🌐 Production Deployment (Vercel)
+
+1. Push your repository to **GitHub**.
+2. Import the project into **Vercel**:
+   - **Root Directory**: `frontend`
+   - **Framework Preset**: `Next.js`
+3. Add Environment Variables under **Settings → Environment Variables**:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_ADMIN_SECRET_KEY`
+4. Deploy! Vercel builds static and dynamic Next.js App Router pages automatically.
