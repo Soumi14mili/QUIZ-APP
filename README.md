@@ -150,3 +150,54 @@ QUIZ-APP/
 │       └── app/                                 # Next.js 14 App Router pages
 └── backend/                                     # Legacy Express + pg REST server (fallback/reference)
 ```
+
+---
+
+## 🛡️ Database Schema, Security & Tiebreakers
+
+<p align="center">
+  <img src="./docs/assets/security-rls.svg" alt="Supabase RLS and Atomic Grading Security Boundary" width="100%" />
+</p>
+
+All sensitive grading and question retrieval runs inside PostgreSQL `SECURITY DEFINER` stored procedures ([20261123211500_cloudquest_init.sql](supabase/migrations/20261123211500_cloudquest_init.sql) & [20261124150000_add_timer_modes_seconds.sql](supabase/migrations/20261124150000_add_timer_modes_seconds.sql)):
+
+### Relational Schema
+
+```mermaid
+erDiagram
+    PROFILES ||--o{ QUIZ_SESSIONS : "creates (admin_id)"
+    PROFILES ||--o{ QUIZ_ATTEMPTS : "submits (student_id)"
+    QUIZ_SESSIONS ||--o{ QUESTIONS : "contains (session_id)"
+    QUIZ_SESSIONS ||--o{ QUIZ_ATTEMPTS : "tracks (session_id)"
+    QUIZ_ATTEMPTS ||--o{ ANSWERS : "records (attempt_id)"
+    QUESTIONS ||--o{ ANSWERS : "references (question_id)"
+```
+
+### Quiz Execution & Grading Lifecycle
+
+```mermaid
+sequenceDiagram
+    participant S as Student Browser
+    participant RPC as Supabase Postgres RPC
+    participant DB as quiz_attempts & answers
+
+    S->>RPC: join_quiz_session(p_join_code)
+    RPC->>DB: Verify status = 'live' & insert/resume attempt (started_at = NOW())
+    RPC-->>S: Sanitized questions (correct_option stripped) + timer_mode
+    S->>RPC: submit_quiz_attempt(p_attempt_id, p_answers)
+    RPC->>DB: SELECT ... FOR UPDATE (prevents double submission)
+    RPC->>DB: Compute time_taken_ms from server clock & grade via CTE
+    RPC-->>S: score, total_questions, time_taken_ms, full breakdown
+```
+
+### Stored Procedures (RPCs)
+1. **`join_quiz_session(p_join_code)`**: Verifies `status = 'live'`, creates or resumes the student's `in_progress` attempt (`UNIQUE (session_id, student_id)`), and returns questions with `time_limit_seconds` and **without** `correct_option`.
+2. **`submit_quiz_attempt(p_attempt_id, p_answers)`**: Locks the attempt row (`FOR UPDATE`), computes `time_taken_ms` from server `NOW() - started_at` (clamped to session duration), upserts and grades all answers in a single SQL query, and marks status `'submitted'`.
+3. **`get_attempt_result(p_attempt_id)`**: Verifies ownership (`student_id = auth.uid()` or `is_admin()`) and returns the full breakdown with verified solutions.
+4. **`get_session_leaderboard(p_session_id)`**: Ranks all submitted participants using the covering index `idx_attempts_leaderboard_tiebreaker`:
+
+$$\text{Rank} = \text{ROW\_NUMBER}() \text{ OVER } (\text{ORDER BY } \text{score DESC},\ \text{time\_taken\_ms ASC},\ \text{submitted\_at ASC})$$
+
+<p align="center">
+  <img src="./docs/assets/podium-showcase.svg" alt="CloudQuest Tiebreaker Podium Ranking" width="100%" />
+</p>
