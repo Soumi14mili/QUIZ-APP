@@ -88,3 +88,65 @@ Clicking the centered electric lime **Play (`▶`)** button inside the stadium-p
 - **Session Lifecycle Manager (`/admin/dashboard`)**: Create/edit sessions (`SessionForm`), auto-generate 6-character join codes, switch status (`draft` → `live` → `ended`) inline, filter/search sessions, and monitor participant submission counts.
 - **Question Bank Builder (`/admin/sessions/[id]/questions`)**: Add, edit, delete, and reorder (`↑` / `↓` `sort_order`) 4-option (`A`–`D`) MCQs with per-question `time_limit_seconds` and session-level timer mode toggling.
 - **One-Click CSV Reporting**: Export ranked student results (`Rank, Student Name, Score, Total Questions, Time Taken (s)`) straight from the console.
+
+---
+
+## 🏗️ System Architecture & Route Map
+
+```mermaid
+flowchart LR
+    U["Student / Instructor Browser"] -->|"Next.js 14 App Router"| FE["Frontend UI + Framer Motion"]
+    FE -->|"GoTrue Auth (JWT)"| AUTH["Supabase Auth"]
+    AUTH -->|"Trigger: handle_new_user()"| PROF["public.profiles"]
+    FE -->|"RLS Queries"| DB["Supabase PostgreSQL 17"]
+    FE -->|"join_quiz_session()"| RPC1["Sanitized Questions (no correct_option)"]
+    FE -->|"submit_quiz_attempt()"| RPC2["FOR UPDATE Lock + Atomic CTE Grading"]
+    FE -->|"get_session_leaderboard()"| RPC3["Tiebreaker Rank Index"]
+    FE -->|"get_attempt_result()"| RPC4["Full Answer Key Breakdown"]
+```
+
+### Application Routes
+
+| Route | Role / Access | Purpose |
+| :--- | :--- | :--- |
+| `/` | Public | Bauen sunburst hero, 2.5D low-poly showcase with Play demo quiz, scroll storytelling |
+| `/login` · `/register` | Public | Student authentication & account creation via Supabase Auth |
+| `/dashboard` | Student | Join quiz by 6-char code or select live sessions |
+| `/quiz/[sessionId]` | Student | Full-screen timed quiz play arena with Question Matrix & auto-submit |
+| `/results/[attemptId]` | Student | Score summary, elapsed time, and verified question-by-question answer key |
+| `/leaderboard` · `/leaderboard/[sessionId]` | Public / Auth | Live podium (`#1`–`#3`) and tiebreaker rankings table |
+| `/admin/login` · `/admin/register` | Instructor | Admin portal login & secret-key gated registration |
+| `/admin/dashboard` | Admin | Session CRUD, status toggle (`draft`/`live`/`ended`), live stats & CSV export |
+| `/admin/sessions/[id]/questions` | Admin | Question bank CRUD, timer mode toggle, and `sort_order` reordering |
+
+### Project Structure
+
+```text
+QUIZ-APP/
+├── docs/
+│   ├── assets/                                  # Custom SVG illustrations for documentation
+│   └── superpowers/                             # Design specs & implementation plans
+├── supabase/
+│   └── migrations/
+│       ├── 20261123211500_cloudquest_init.sql   # Profiles, sessions, questions, attempts, RLS & RPCs
+│       └── 20261124150000_add_timer_modes_seconds.sql # Per-question & whole-quiz seconds support
+├── frontend/
+│   ├── .env.example                             # Template for Supabase environment variables
+│   ├── next.config.js
+│   ├── tailwind.config.js                       # Bauen color & font tokens
+│   └── src/
+│       ├── lib/supabase.js                      # Supabase client, auth, student & admin helpers
+│       ├── context/AuthContext.jsx              # Supabase Auth state listener
+│       ├── components/
+│       │   ├── landing/                         # BauenNavbar, BauenHero, BauenShowcaseCapsule, BauenScrollSections, BauenIllustrations
+│       │   ├── Navbar.jsx                       # Global Bauen header (hidden on /, /login, /register, /quiz/*)
+│       │   ├── ProtectedRoute.jsx               # Client-side role guard (student vs admin)
+│       │   ├── QuestionCard.jsx                 # Interactive MCQ card
+│       │   ├── ResultCard.jsx                   # Solution breakdown card
+│       │   ├── SessionForm.jsx                  # Create/edit session modal
+│       │   ├── Timer.jsx                        # Whole-quiz & per-question countdown clock
+│       │   ├── Caricatures.jsx                  # Bauen-styled cloud, server & S3 mascots
+│       │   └── LoadingSpinner.jsx
+│       └── app/                                 # Next.js 14 App Router pages
+└── backend/                                     # Legacy Express + pg REST server (fallback/reference)
+```
