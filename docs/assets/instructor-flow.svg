@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" fill="none">
+  <rect width="1100" height="300" rx="28" fill="#5A00B8" stroke="#3E007A" stroke-width="6" />
+  <text x="48" y="48" fill="#FFD600" font-family="system-ui, sans-serif" font-size="14" font-weight="900" letter-spacing="2">INSTRUCTOR CONSOLE WORKFLOW</text>
+
+  <g transform="translate(48, 76)">
+    <rect x="0" y="6" width="308" height="184" rx="24" fill="#3E007A" />
+    <rect x="0" y="0" width="308" height="184" rx="24" fill="#FFFDF5" stroke="#3E007A" stroke-width="4" />
+    <rect x="22" y="22" width="118" height="28" rx="14" fill="#CEFF1A" stroke="#3E007A" stroke-width="2.5" />
+    <text x="81" y="40" text-anchor="middle" fill="#3E007A" font-family="system-ui, sans-serif" font-size="11" font-weight="900">CREATE SESSION</text>
+    <text x="22" y="80" fill="#3E007A" font-family="system-ui, sans-serif" font-size="18" font-weight="900">Configure Timer Mode</text>
+    <text x="22" y="108" fill="#5A3D82" font-family="system-ui, sans-serif" font-size="13" font-weight="600">• Whole-Quiz or Per-Question seconds</text>
+    <text x="22" y="130" fill="#5A3D82" font-family="system-ui, sans-serif" font-size="13" font-weight="600">• Auto-generated 6-char join code</text>
+    <text x="22" y="152" fill="#5A3D82" font-family="system-ui, sans-serif" font-size="13" font-weight="600">• Draft → Live → Ended lifecycle</text>
+  </g>
+
+  <path d="M366 168H388M380 158L390 168L380 178" stroke="#FFD600" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <g transform="translate(396, 76)">
+    <rect x="0" y="6" width="308" height="184" rx="24" fill="#3E007A" />
+    <rect x="0" y="0" width="308" height="184" rx="24" fill="#FFFDF5" stroke="#3E007A" stroke-width="4" />
+    <rect x="22" y="22" width="132" height="28" rx="14" fill="#FFD600" stroke="#3E007A" stroke-width="2.5" />
+    <text x="88" y="40" text-anchor="middle" fill="#3E007A" font-family="system-ui, sans-serif" font-size="11" font-weight="900">QUESTION BANK</text>
+    <text x="22" y="80" fill="#3E007A" font-family="system-ui, sans-serif" font-size="18" font-weight="900">Author &amp; Reorder MCQs</text>
+    <text x="22" y="108" fill="#5A3D82" font-family="system-ui, sans-serif" font-size="13" font-weight="600">• 4 options (A–D) + correct answer key</text>
+    <text x="22" y="130" fill="#5A3D82" font-family="system-ui, sans-serif" font-size="13" font-weight="600">• Custom per-question time_limit_seconds</text>
+    <text x="22" y="152" fill="#5A3D82" font-family="system-ui, sans-serif" font-size="13" font-weight="600">• Instant ↑ / ↓ sort_order reordering</text>
+  </g>
+
+  <path d="M714 168H736M728 158L738 168L728 178" stroke="#FFD600" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <g transform="translate(744, 76)">
+    <rect x="0" y="6" width="308" height="184" rx="24" fill="#3E007A" />
+    <rect x="0" y="0" width="308" height="184" rx="24" fill="#CEFF1A" stroke="#3E007A" stroke-width="4" />
+    <rect x="22" y="22" width="128" height="28" rx="14" fill="#3E007A" />
+    <text x="86" y="40" text-anchor="middle" fill="#CEFF1A" font-family="system-ui, sans-serif" font-size="11" font-weight="900">LIVE MONITORING</text>
+    <text x="22" y="80" fill="#3E007A" font-family="system-ui, sans-serif" font-size="18" font-weight="900">Track &amp; Export CSV</text>
+    <text x="22" y="108" fill="#3E007A" font-family="system-ui, sans-serif" font-size="13" font-weight="700">• Real-time participant submission counts</text>
+    <text x="22" y="130" fill="#3E007A" font-family="system-ui, sans-serif" font-size="13" font-weight="700">• Live podium &amp; tiebreaker table view</text>
+    <text x="22" y="152" fill="#3E007A" font-family="system-ui, sans-serif" font-size="13" font-weight="700">• One-click CSV leaderboard download</text>
+  </g>
+</svg>

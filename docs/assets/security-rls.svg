@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" fill="none">
+  <rect width="1100" height="320" rx="28" fill="#4A008F" stroke="#3E007A" stroke-width="6" />
+  <text x="48" y="48" fill="#CEFF1A" font-family="system-ui, sans-serif" font-size="14" font-weight="900" letter-spacing="2">ANTI-CHEAT &amp; POSTGRES SECURITY BOUNDARY</text>
+
+  <!-- Browser Client -->
+  <g transform="translate(48, 82)">
+    <rect x="0" y="6" width="260" height="190" rx="22" fill="#24004A" />
+    <rect x="0" y="0" width="260" height="190" rx="22" fill="#FFFDF5" stroke="#3E007A" stroke-width="4" />
+    <rect x="20" y="20" width="120" height="26" rx="13" fill="#26B4FF" stroke="#3E007A" stroke-width="2" />
+    <text x="80" y="37" text-anchor="middle" fill="#3E007A" font-family="system-ui, sans-serif" font-size="11" font-weight="900">NEXT.JS CLIENT</text>
+    <text x="20" y="76" fill="#3E007A" font-family="system-ui, sans-serif" font-size="17" font-weight="900">Sanitized Payload Only</text>
+    <text x="20" y="106" fill="#5A3D82" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">✗ No direct SELECT on questions</text>
+    <text x="20" y="128" fill="#5A3D82" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">✗ No correct_option shipped</text>
+    <text x="20" y="150" fill="#5A3D82" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">✓ Server-anchored started_at</text>
+  </g>
+
+  <path d="M322 177H382M372 167L384 177L372 187" stroke="#CEFF1A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- RLS Shield -->
+  <g transform="translate(396, 82)">
+    <rect x="0" y="6" width="290" height="190" rx="22" fill="#24004A" />
+    <rect x="0" y="0" width="290" height="190" rx="22" fill="#CEFF1A" stroke="#3E007A" stroke-width="4" />
+    <rect x="20" y="20" width="144" height="26" rx="13" fill="#3E007A" />
+    <text x="92" y="37" text-anchor="middle" fill="#CEFF1A" font-family="system-ui, sans-serif" font-size="11" font-weight="900">SUPABASE AUTH + RLS</text>
+    <text x="20" y="76" fill="#3E007A" font-family="system-ui, sans-serif" font-size="17" font-weight="900">Role-Gated Policies</text>
+    <text x="20" y="106" fill="#3E007A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">• Profiles created via trigger</text>
+    <text x="20" y="128" fill="#3E007A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">• Students see live/ended rooms</text>
+    <text x="20" y="150" fill="#3E007A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">• Admins gated by is_admin()</text>
+  </g>
+
+  <path d="M700 177H760M750 167L762 177L750 187" stroke="#FFD600" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Postgres RPC Engine -->
+  <g transform="translate(772, 82)">
+    <rect x="0" y="6" width="280" height="190" rx="22" fill="#24004A" />
+    <rect x="0" y="0" width="280" height="190" rx="22" fill="#FFD600" stroke="#3E007A" stroke-width="4" />
+    <rect x="20" y="20" width="160" height="26" rx="13" fill="#3E007A" />
+    <text x="100" y="37" text-anchor="middle" fill="#FFD600" font-family="system-ui, sans-serif" font-size="11" font-weight="900">SECURITY DEFINER RPC</text>
+    <text x="20" y="76" fill="#3E007A" font-family="system-ui, sans-serif" font-size="17" font-weight="900">Atomic SQL Grading</text>
+    <text x="20" y="106" fill="#3E007A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">• Row lock (FOR UPDATE)</text>
+    <text x="20" y="128" fill="#3E007A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">• Single CTE bulk insert/score</text>
+    <text x="20" y="150" fill="#3E007A" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">• Millisecond server clock diff</text>
+  </g>
+</svg>

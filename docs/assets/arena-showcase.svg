@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" fill="none">
+  <defs>
+    <linearGradient id="skyG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE7B2" />
+      <stop offset="50%" stop-color="#F8BC7C" />
+      <stop offset="100%" stop-color="#E67A5B" />
+    </linearGradient>
+    <linearGradient id="lakeG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9EC2BC" />
+      <stop offset="100%" stop-color="#5D8480" />
+    </linearGradient>
+    <clipPath id="pillClip">
+      <rect x="70" y="68" width="960" height="336" rx="168" />
+    </clipPath>
+  </defs>
+
+  <!-- Purple stage background -->
+  <rect width="1100" height="440" rx="32" fill="#7B00E8" stroke="#3E007A" stroke-width="6" />
+
+  <!-- Overlapping headline preview -->
+  <text x="550" y="64" text-anchor="middle" fill="#3E007A" font-family="system-ui, sans-serif" font-size="46" font-weight="900">BUILD YOUR CLOUD WORLD</text>
+  <text x="550" y="58" text-anchor="middle" fill="#FFFDF5" font-family="system-ui, sans-serif" font-size="46" font-weight="900">BUILD YOUR CLOUD WORLD</text>
+
+  <!-- Stadium Capsule Shadow -->
+  <rect x="70" y="80" width="960" height="336" rx="168" fill="#3E007A" />
+
+  <!-- Stadium Capsule Content -->
+  <g clip-path="url(#pillClip)">
+    <rect x="70" y="68" width="960" height="336" fill="url(#skyG)" />
+    <circle cx="380" cy="180" r="150" fill="#FFFDF5" opacity="0.4" />
+    <!-- Faceted mountains -->
+    <polygon points="70,290 220,160 360,290" fill="#B699B0" />
+    <polygon points="290,290 480,120 670,290" fill="#C9A8AE" />
+    <polygon points="580,290 770,145 960,290" fill="#D4AA95" />
+    <!-- Sky island -->
+    <polygon points="560,136 608,136 594,158 574,160" fill="#7D4A6D" />
+    <polygon points="552,136 584,122 616,136" fill="#E39D69" />
+    <polygon points="570,126 584,96 598,126" fill="#D95333" />
+    <!-- Lake -->
+    <rect x="70" y="286" width="960" height="120" fill="url(#lakeG)" />
+    <polygon points="290,286 480,286 430,404 230,404" fill="#F4CBA4" opacity="0.35" />
+    <!-- Autumn pines -->
+    <polygon points="155,305 215,155 275,305" fill="#E45F38" />
+    <polygon points="215,155 275,305 215,305" fill="#BD4325" />
+    <polygon points="780,305 845,140 910,305" fill="#F0733E" />
+    <polygon points="845,140 910,305 845,305" fill="#C44827" />
+    <!-- Pier & Explorer -->
+    <rect x="230" y="320" width="180" height="10" fill="#4A211F" />
+    <rect x="260" y="305" width="7" height="55" fill="#3B1817" />
+    <rect x="330" y="305" width="7" height="55" fill="#3B1817" />
+    <rect x="395" y="305" width="7" height="55" fill="#3B1817" />
+    <circle cx="364" cy="276" r="10" fill="#FFFDF5" />
+    <path d="M354,274 C354,266 374,266 374,274 Z" fill="#D92D2A" />
+    <polygon points="356,286 372,286 375,310 353,310" fill="#E33935" />
+    <!-- Foreground tree & rocks -->
+    <rect x="130" y="68" width="44" height="336" fill="#461D1C" />
+    <polygon points="710,404 770,295 885,270 960,340 960,404" fill="#F2DEC8" />
+    <polygon points="770,295 885,270 845,355 750,355" fill="#FFF7EB" />
+  </g>
+
+  <!-- Stadium Capsule Border -->
+  <rect x="70" y="68" width="960" height="336" rx="168" stroke="#3E007A" stroke-width="6" />
+
+  <!-- Centered Play Button -->
+  <circle cx="550" cy="242" r="50" fill="#3E007A" />
+  <circle cx="550" cy="236" r="48" fill="#CEFF1A" stroke="#3E007A" stroke-width="4" />
+  <path d="M538 214L574 236L538 258Z" fill="#7B00E8" />
+
+  <!-- Callout Pill -->
+  <rect x="370" y="380" width="360" height="34" rx="17" fill="#3E007A" />
+  <text x="550" y="402" text-anchor="middle" fill="#CEFF1A" font-family="system-ui, sans-serif" font-size="13" font-weight="900">
+    ▶ CLICK PLAY TO LAUNCH IN-CAPSULE AWS QUIZ DEMO
+  </text>
+</svg>
